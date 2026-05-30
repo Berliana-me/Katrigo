@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        .risk-map {
+            font-family: Arial, sans-serif;
+            margin: 20px auto;
+            max-width: 800px;
+            text-align: center;
+        }
+        
+        .matrix-container {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+            position: relative;
+        }
+        
+        .vertical-label {
+            position: absolute;
+            transform: rotate(-90deg);
+            transform-origin: right top;
+            right: 100%;
+            top: 50%;
+            font-weight: bold;
+            width: 120px;
+            text-align: center;
+            margin-right: 5px;
+        }
+        
+        .matrix {
+            border-collapse: collapse;
+        }
+        
+        .matrix th, .matrix td {
+            border: 1px solid #ccc;
+            text-align: center;
+            width: 60px;
+            height: 60px;
+            padding: 5px;
+            position: relative;
+        }
+        
+        .matrix th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+        
+        .risk-code {
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .red {
+            background-color: #FFCCCC;
+        }
+        
+        .dark-orange {
+            background-color: #FFE0B2;
+        }
+        
+        .green {
+            background-color: #DFFFDF;
+        }
+        
+        .legend {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+        
+        .color-box {
+            width: 20px;
+            height: 20px;
+            margin-right: 10px;
+        }
+        
+        .red-box {
+            background-color: #FFCCCC;
+        }
+        
+        .orange-box {
+            background-color: #FFE0B2;
+        }
+        
+        .green-box {
+            background-color: #DFFFDF;
+        }
+        
+        .risk-list {
+            margin-top: 20px;
+            text-align: left;
+            display: inline-block;
+        }
+        
+        .axis-label {
+            font-weight: bold;
+            text-align: center;
+            margin: 10px 0;
+        }
+        
+        h2, h3 {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="risk-map">
+        <h2>Peta Risiko (Risk Heat Map)</h2>
+        
+        <div class="axis-label">Dampak (Severity)</div>
+        
+        <div class="matrix-container">
+            <div class="vertical-label">Frekuensi (Frequency)</div>
+            <table class="matrix">
+                <tr>
+                    <th></th>
+                    <th>1</th>
+                    <th>2</th>
+                    <th>3</th>
+                    <th>4</th>
+                    <th>5</th>
+                    <th>6</th>
+                </tr>
+                <tr>
+                    <th>6</th>
+                    <td class="green"></td>
+                    <td class="green"></td>
+                    <td class="dark-orange"></td>
+                    <td class="dark-orange"></td>
+                    <td class="red"><span class="risk-code">R1</span></td>
+                    <td class="red"><span class="risk-code">R6</span></td>
+                </tr>
+                <tr>
+                    <th>5</th>
+                    <td class="green"></td>
+                    <td class="green"></td>
+                    <td class="dark-orange"></td>
+                    <td class="dark-orange"></td>
+                    <td class="red"><span class="risk-code">R2</span></td>
+                    <td class="red"></td>
+                </tr>
+                <tr>
+                    <th>4</th>
+                    <td class="green"></td>
+                    <td class="green"></td>
+                    <td class="dark-orange"></td>
+                    <td class="dark-orange"></td>
+                    <td class="red"><span class="risk-code">R3, R4</span></td>
+                    <td class="red"></td>
+                </tr>
+                <tr>
+                    <th>3</th>
+                    <td class="green"></td>
+                    <td class="green"></td>
+                    <td class="dark-orange"></td>
+                    <td class="dark-orange"><span class="risk-code">R5</span></td>
+                    <td class="dark-orange"></td>
+                    <td class="red"></td>
+                </tr>
+                <tr>
+                    <th>2</th>
+                    <td class="green"></td>
+                    <td class="green"></td>
+                    <td class="green"></td>
+                    <td class="dark-orange"></td>
+                    <td class="dark-orange"></td>
+                    <td class="dark-orange"></td>
+                </tr>
+                <tr>
+                    <th>1</th>
+                    <td class="green"></td>
+                    <td class="green"></td>
+                    <td class="green"></td>
+                    <td class="green"></td>
+                    <td class="green"></td>
+                    <td class="dark-orange"></td>
+                </tr>
+            </table>
+        </div>
+        
+        <div class="legend">
+            <div class="legend-item">
+                <div class="color-box red-box"></div>
+                <div>Risiko Tinggi (🔴 Merah)</div>
+            </div>
+            <div class="legend-item">
+                <div class="color-box orange-box"></div>
+                <div>Risiko Sedang (🟠 Kuning tua)</div>
+            </div>
+            <div class="legend-item">
+                <div class="color-box green-box"></div>
+                <div>Risiko Rendah (🟢 Hijau)</div>
+            </div>
+        </div>
+        
+        <div class="risk-list">
+            <h3>Daftar Risiko:</h3>
+            <ul>
+                <li><b>R1</b>: Resistensi terhadap Perubahan Proses Bisnis (Frek: 6, Dampak: 5) - 🔴 Merah</li>
+                <li><b>R2</b>: Penyesuaian Perangkat Lunak yang Berlebihan (Frek: 5, Dampak: 5) - 🔴 Merah</li>
+                <li><b>R3</b>: Keterlambatan dan Lamanya Implementasi (Frek: 5, Dampak: 4) - 🔴 Merah</li>
+                <li><b>R4</b>: Pergantian Eksekutif dan Manajemen (Frek: 5, Dampak: 4) - 🔴 Merah</li>
+                <li><b>R5</b>: Kegagalan Komunikasi dan Kolaborasi Tim (Frek: 4, Dampak: 3) - 🟠 Kuning tua</li>
+                <li><b>R6</b>: Kerugian Finansial Besar dan Over Budget (Frek: 6, Dampak: 6) - 🔴 Merah</li>
+                <li><b>R7</b>: Kurangnya Manajemen Risiko yang Efektif (Frek: 5, Dampak: 5) - 🔴 Merah</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
